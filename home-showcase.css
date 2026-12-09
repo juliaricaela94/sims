@@ -1,0 +1,484 @@
+/* Framed landing-page slideshow */
+.sc-home-showcase {
+    position: relative;
+    isolation: isolate;
+    width: calc(100% - 48px);
+    max-width: 1600px;
+    height: 76vh;
+    height: 76svh;
+    min-height: 540px;
+    max-height: 780px;
+    margin: 24px auto 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    background: #171126;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(5, 3, 15, 0.22);
+}
+
+.sc-showcase-images,
+.sc-showcase-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sc-home-showcase .sc-showcase-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    filter: saturate(0.8) brightness(0.92);
+    transition: opacity 1800ms ease-in-out;
+}
+
+.sc-home-showcase .sc-showcase-image.is-active {
+    opacity: 1;
+}
+
+/* Soft shading keeps the photos visible and text readable. */
+.sc-showcase-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 9, 30, 0.84) 0%,
+            rgba(20, 12, 36, 0.57) 45%,
+            rgba(20, 12, 36, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(15, 9, 30, 0.75) 0%,
+            transparent 45%
+        );
+}
+
+.sc-showcase-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 48px clamp(28px, 6vw, 100px) 140px;
+    box-sizing: border-box;
+}
+
+/* Our Work is the small label. */
+.sc-home-showcase .sc-showcase-label {
+    display: inline-block;
+    margin: 0 0 22px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #f1eaf7;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* Scenium is the main title. */
+.sc-home-showcase .sc-showcase-content h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(48px, 6.5vw, 100px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-shadow: 0 3px 24px rgba(0, 0, 0, 0.2);
+}
+
+.sc-home-showcase .sc-showcase-content h2 span {
+    display: block;
+    margin-top: 14px;
+    color: #f1eaf7;
+    font-size: clamp(19px, 2.4vw, 34px);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+}
+
+.sc-home-showcase .sc-showcase-description {
+    max-width: 430px;
+    margin: 24px 0;
+    color: #ded7e8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.sc-home-showcase .sc-showcase-portfolio {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.sc-home-showcase .sc-showcase-portfolio:hover {
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 16px rgba(18, 217, 239, 0.15);
+}
+
+/* Small controls in the lower-right corner. */
+.sc-showcase-controls {
+    position: absolute;
+    z-index: 2;
+    right: 28px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sc-home-showcase .sc-showcase-controls button {
+    width: auto;
+    min-width: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(20, 12, 36, 0.4);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: none;
+    transform: none;
+}
+
+.sc-home-showcase .sc-showcase-controls button:hover {
+    border-color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 12px rgba(18, 217, 239, 0.12);
+    filter: none;
+    transform: none;
+}
+
+.sc-showcase-controls span {
+    color: #eee8f4;
+    font-size: 12px;
+}
+
+.sc-home-showcase .sc-showcase-scroll {
+    position: absolute;
+    z-index: 2;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sc-showcase-scroll span:first-child {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.sc-showcase-scroll span:last-child {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.sc-home-showcase a:focus-visible,
+.sc-home-showcase button:focus-visible {
+    outline: 3px solid #53e6f6;
+    outline-offset: 5px;
+}
+
+#home-details {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 900px) {
+    .sc-showcase-controls {
+        bottom: 92px;
+        right: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sc-home-showcase {
+        width: calc(100% - 24px);
+        height: 78svh;
+        min-height: 560px;
+        margin-top: 12px;
+        border-radius: 20px;
+    }
+
+    .sc-showcase-content {
+        padding: 32px 24px 170px;
+    }
+
+    .sc-home-showcase .sc-showcase-content h2 {
+        font-size: clamp(36px, 10vw, 58px);
+    }
+
+    .sc-home-showcase .sc-showcase-content h2 span {
+        font-size: 18px;
+        letter-spacing: 0.03em;
+    }
+
+    .sc-home-showcase .sc-showcase-description {
+        font-size: 14px;
+    }
+
+    .sc-showcase-controls {
+        right: auto;
+        left: 24px;
+        bottom: 96px;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-home-showcase .sc-showcase-image,
+    .sc-home-showcase .sc-showcase-portfolio {
+        transition: none;
+    }
+}
+
+/* Main title: pink, gold, and cyan like the Scenium branding. */
+.sc-home-showcase .sc-showcase-content h2 .sc-showcase-name {
+    display: block;
+    margin: 0;
+    font-size: inherit;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+
+    background: linear-gradient(
+        100deg,
+        #ff2d98 0%,
+        #ff668c 32%,
+        #ffd45b 62%,
+        #12d9ef 100%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.sc-home-showcase .sc-showcase-content h2 .sc-showcase-subtitle {
+    display: block;
+    margin-top: 14px;
+    color: #53e6f6;
+    -webkit-text-fill-color: #53e6f6;
+    font-size: clamp(18px, 2.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.sc-home-showcase .sc-showcase-label {
+    color: #53e6f6;
+    border-color: rgba(83, 230, 246, 0.4);
+}
+
+/* Previous and next buttons sit on opposite sides. */
+.sc-home-showcase .sc-showcase-side {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 56px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(83, 230, 246, 0.45);
+    border-radius: 14px;
+    background: rgba(15, 9, 30, 0.55);
+    color: #53e6f6;
+    font-family: Arial, sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.sc-home-showcase .sc-showcase-previous {
+    left: 16px;
+}
+
+.sc-home-showcase .sc-showcase-next {
+    right: 16px;
+}
+
+.sc-home-showcase .sc-showcase-side:hover {
+    background: rgba(18, 217, 239, 0.16);
+    box-shadow: 0 0 18px rgba(18, 217, 239, 0.22);
+    color: #53e6f6;
+    filter: none;
+    transform: translateY(-50%);
+}
+
+/* Leave room for the side arrows. */
+.sc-home-showcase .sc-showcase-content {
+    padding-left: clamp(78px, 7vw, 115px);
+    padding-right: clamp(78px, 7vw, 115px);
+}
+
+.sc-home-showcase .sc-showcase-controls {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+}
+
+.sc-home-showcase .sc-showcase-scroll {
+    color: #53e6f6;
+}
+
+@media (max-width: 600px) {
+    .sc-home-showcase .sc-showcase-side {
+        width: 34px;
+        height: 46px;
+        font-size: 30px;
+        border-radius: 10px;
+    }
+
+    .sc-home-showcase .sc-showcase-previous {
+        left: 8px;
+    }
+
+    .sc-home-showcase .sc-showcase-next {
+        right: 8px;
+    }
+
+    .sc-home-showcase .sc-showcase-content {
+        padding-left: 52px;
+        padding-right: 52px;
+    }
+
+    .sc-home-showcase .sc-showcase-content h2 {
+        font-size: clamp(28px, 8vw, 46px);
+    }
+
+    .sc-home-showcase .sc-showcase-content h2 .sc-showcase-subtitle {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .sc-home-showcase .sc-showcase-controls {
+        right: 16px;
+        bottom: 94px;
+    }
+}
+
+/* Smooth photo transitions. */
+.sc-home-showcase .sc-showcase-image {
+    transition: opacity 1400ms ease-in-out;
+}
+
+/* Fade the text and lighten the overlay during manual browsing. */
+.sc-home-showcase .sc-showcase-content {
+    opacity: 1;
+    transition: opacity 900ms ease;
+}
+
+.sc-home-showcase .sc-showcase-overlay {
+    opacity: 1;
+    transition: opacity 1200ms ease;
+}
+
+.sc-home-showcase.is-viewing-gallery .sc-showcase-content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sc-home-showcase.is-viewing-gallery .sc-showcase-overlay {
+    opacity: 0.25;
+}
+
+/* Arrows stay clickable above the slideshow layers. */
+.sc-home-showcase .sc-showcase-side {
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* Hide broken images rather than showing an empty slide. */
+.sc-home-showcase .sc-showcase-image[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-home-showcase .sc-showcase-image,
+    .sc-home-showcase .sc-showcase-content,
+    .sc-home-showcase .sc-showcase-overlay {
+        transition: none;
+    }
+}
+
+/* Soft text fade followed by a slower photo crossfade. */
+.sc-home-showcase .sc-showcase-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 1100ms ease-in-out,
+        transform 1100ms ease-in-out;
+}
+
+.sc-home-showcase.is-viewing-gallery .sc-showcase-content {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+}
+
+.sc-home-showcase .sc-showcase-overlay {
+    opacity: 1;
+    transition: opacity 1600ms ease-in-out;
+}
+
+.sc-home-showcase.is-viewing-gallery .sc-showcase-overlay {
+    opacity: 0.25;
+}
+
+.sc-home-showcase .sc-showcase-image {
+    transition: opacity 1800ms ease-in-out;
+}
+
+/* Keep arrows visually consistent during the transition. */
+.sc-home-showcase .sc-showcase-side:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-home-showcase .sc-showcase-content,
+    .sc-home-showcase .sc-showcase-overlay,
+    .sc-home-showcase .sc-showcase-image {
+        transition: none;
+    }
+}

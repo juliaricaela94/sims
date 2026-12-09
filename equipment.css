@@ -1,0 +1,144 @@
+.eq-page {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.eq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.eq-panel {
+  margin: 24px 0;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.eq-panel h2 {
+  margin-top: 0;
+}
+
+.eq-panel p {
+  line-height: 1.6;
+}
+
+.eq-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.eq-table table {
+  width: 100%;
+}
+
+.eq-panel .booking-field {
+  margin-bottom: 18px;
+}
+
+.eq-panel .booking-field label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.eq-panel .booking-field input,
+.eq-panel .booking-field select,
+.eq-panel .booking-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.eq-history {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.eq-history p {
+  overflow-wrap: anywhere;
+}
+
+main.card .eq-page a.back-dashboard,
+main.card .eq-page a.back-dashboard:visited,
+main.card .eq-page a.back-dashboard:hover,
+main.card .eq-page a.back-dashboard:active {
+  background: #18e6ff !important;
+  color: #120a24 !important;
+  filter: none !important;
+  opacity: 1 !important;
+  text-decoration: none;
+}
+
+main.card .eq-page a.back-dashboard:hover {
+  box-shadow: 0 0 12px rgba(24, 230, 255, 0.35);
+}
+
+.eq-label-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.eq-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 220px;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.eq-qr {
+  padding: 12px;
+  background: #ffffff;
+}
+
+.eq-qr img {
+  max-width: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body,
+  main.card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  .topbar,
+  body > footer,
+  .eq-screen {
+    display: none !important;
+  }
+
+  .eq-label-grid {
+    gap: 8mm;
+    margin: 0;
+  }
+
+  .eq-label {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

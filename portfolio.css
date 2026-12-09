@@ -1,0 +1,308 @@
+/* Scenium public portfolio only. */
+
+.sc-portfolio-page .sc-portfolio-main {
+    width: min(1180px, calc(100% - 48px));
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 54px 0 64px;
+    box-sizing: border-box;
+}
+
+.sc-portfolio-page .sc-portfolio-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.sc-portfolio-page .sc-portfolio-navigation a {
+    text-decoration: none;
+}
+
+.sc-portfolio-page .sc-portfolio-navigation a[aria-current="page"] {
+    color: #12d9ef;
+    border-bottom: 2px solid #12d9ef;
+    padding-bottom: 6px;
+}
+
+.sc-portfolio-page .sc-portfolio-heading {
+    margin-bottom: 28px;
+}
+
+.sc-portfolio-page .sc-portfolio-eyebrow {
+    color: #12d9ef;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.sc-portfolio-page .sc-portfolio-heading h1 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+}
+
+.sc-portfolio-page .sc-portfolio-intro {
+    max-width: 740px;
+    color: #c9c2da;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.sc-portfolio-page .sc-portfolio-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sc-portfolio-page .sc-portfolio-filter {
+    display: inline-flex;
+    padding: 9px 18px;
+    border: 1px solid #12d9ef;
+    border-radius: 999px;
+    color: #12d9ef;
+    background: rgba(18, 217, 239, 0.08);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sc-portfolio-page #portfolio-count {
+    color: #bcb4ce;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Different photo heights, similar to your reference. */
+.sc-portfolio-page .sc-portfolio-gallery {
+    columns: 3;
+    column-gap: 20px;
+}
+
+.sc-portfolio-page .sc-portfolio-item {
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+    margin: 0 0 20px;
+    break-inside: avoid;
+}
+
+.sc-portfolio-page .sc-portfolio-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: #211735;
+    box-shadow: none;
+    cursor: zoom-in;
+    transform: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sc-portfolio-page .sc-portfolio-photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    transition: transform 220ms ease;
+}
+
+.sc-portfolio-page .sc-portfolio-photo:hover {
+    background: #211735;
+    border-color: #12d9ef;
+    box-shadow: 0 0 18px rgba(18, 217, 239, 0.16);
+    filter: none;
+    transform: none;
+}
+
+.sc-portfolio-page .sc-portfolio-photo:hover img {
+    transform: scale(1.025);
+}
+
+.sc-portfolio-page .sc-portfolio-photo:focus-visible {
+    outline: 3px solid #12d9ef;
+    outline-offset: 4px;
+}
+
+.sc-portfolio-page .sc-portfolio-item figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 2px 0;
+    color: #c9c2da;
+    font-size: 12px;
+}
+
+.sc-portfolio-page .sc-portfolio-item figcaption span:last-child {
+    color: #a9a0bd;
+}
+
+.sc-portfolio-page .sc-portfolio-more {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.sc-portfolio-page #portfolio-view-more,
+.sc-portfolio-page .sc-portfolio-booking a {
+    display: inline-block;
+    width: auto;
+    padding: 12px 22px;
+    border: 1px solid #12d9ef;
+    border-radius: 10px;
+    background: #12d9ef;
+    color: #171126;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sc-portfolio-page #portfolio-view-more:hover,
+.sc-portfolio-page .sc-portfolio-booking a:hover {
+    background: #12d9ef;
+    color: #171126;
+    box-shadow: 0 0 18px rgba(18, 217, 239, 0.28);
+    filter: none;
+    transform: none;
+}
+
+.sc-portfolio-page .sc-portfolio-booking {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    background: rgba(34, 24, 58, 0.7);
+}
+
+.sc-portfolio-page .sc-portfolio-booking h2 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 22px;
+}
+
+.sc-portfolio-page .sc-portfolio-booking p {
+    color: #c9c2da;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.sc-portfolio-page .sc-portfolio-booking a {
+    flex-shrink: 0;
+}
+
+.sc-portfolio-page .sc-portfolio-empty {
+    padding: 48px 24px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    color: #c9c2da;
+}
+
+/* Full photo popup. */
+.sc-portfolio-page .sc-portfolio-dialog {
+    width: min(1100px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: auto;
+    border: 1px solid rgba(18, 217, 239, 0.45);
+    border-radius: 16px;
+    background: #171126;
+    color: #fff;
+}
+
+.sc-portfolio-page .sc-portfolio-dialog::backdrop {
+    background: rgba(5, 3, 12, 0.88);
+}
+
+.sc-portfolio-page .sc-portfolio-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.sc-portfolio-page .sc-portfolio-dialog-header h2 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0;
+}
+
+.sc-portfolio-page #portfolio-close {
+    width: auto;
+    margin: 0;
+    padding: 9px 14px;
+    border: 1px solid #12d9ef;
+    border-radius: 8px;
+    background: transparent;
+    color: #12d9ef;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sc-portfolio-page #portfolio-large-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: auto;
+    object-fit: contain;
+}
+
+/* Keep hidden gallery items and buttons hidden. */
+.sc-portfolio-page [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .sc-portfolio-page .sc-portfolio-gallery {
+        columns: 2;
+    }
+
+    .sc-portfolio-page .sc-portfolio-booking {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .sc-portfolio-page .sc-portfolio-main {
+        width: calc(100% - 32px);
+        padding-top: 32px;
+    }
+
+    .sc-portfolio-page .sc-portfolio-gallery {
+        columns: 1;
+    }
+
+    .sc-portfolio-page .sc-portfolio-navigation {
+        gap: 12px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-portfolio-page .sc-portfolio-photo,
+    .sc-portfolio-page .sc-portfolio-photo img {
+        transition: none;
+    }
+}

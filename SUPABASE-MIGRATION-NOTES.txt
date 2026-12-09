@@ -1,0 +1,36 @@
+SCENIUM: SUPABASE VERSION
+
+WHAT CHANGED
+- config.php now connects to Supabase (PostgreSQL) instead of local MySQL.
+- db-pg.php is new. It lets the existing pages keep using $db->prepare(),
+  bind_param(), get_result(), insert_id, begin_transaction() and so on,
+  but runs them on PostgreSQL. It also turns `user` into "user" and
+  backticks into double quotes.
+- Old MySQL connection is saved as config-mysql-backup.php (rollback).
+- Small SQL fixes:
+  forgot_password.php, reset_password_web.php: UTC_TIMESTAMP() -> NOW(), INTERVAL 15 MINUTE -> INTERVAL '15 minutes'
+  owner/dashboard.php: MONTH() -> EXTRACT(MONTH FROM ...)
+  equipment.php: SUM(status = 'X') -> SUM(CASE WHEN ...)
+  secretary/customers.php, owner/users.php: LIKE -> ILIKE (keeps search case-insensitive like MySQL)
+
+SETUP (XAMPP)
+1. php.ini: make sure extension=pdo_pgsql and extension=pgsql are enabled. Restart Apache.
+2. Keep C:\xampp\scenium-private\database-password.txt (same file the preview uses).
+   Or set the SCENIUM_DB_PASSWORD environment variable instead.
+3. Open http://localhost/scenium/ and log in.
+4. Use supabase-test.php to check the connection first.
+
+TABLES
+The code uses the schema "scenium" (search_path is set to scenium, public).
+
+CHECK THESE WHEN TESTING
+- Login with different email capitalization (PostgreSQL is case-sensitive; MySQL was not).
+- Booking, payment, equipment, attendance and assignment pages: do one full action each.
+- If a page shows "Database error", check the Apache error log. Every DB error is logged there.
+- insert_id depends on the id columns being identity/serial in Supabase.
+
+NOT DONE / BEFORE GOING LIVE
+- Not run against your real Supabase data. Tested only on a local PostgreSQL copy of a few tables.
+- The app still uses the postgres database user. Create a limited app role before production.
+- Turn on Row Level Security policies if you ever use Supabase's public API keys.
+- supabase-preview/ and the two supabase-*test.php files can be deleted once everything works.
